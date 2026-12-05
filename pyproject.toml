@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lastfm-stats"
+version = "0.1.0"
+description = "Personal Last.fm listening statistics importer and normalizer"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14,<2",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.7,<3",
+  "sqlalchemy>=2.0,<3",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.10,<26",
+  "pytest>=8.3,<9",
+  "ruff==0.8.6",
+]
+
+[project.scripts]
+lastfm-stats = "lastfm_stats.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lastfm_stats"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["integration: tests that require a live PostgreSQL database"]
