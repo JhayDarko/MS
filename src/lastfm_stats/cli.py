@@ -5,21 +5,21 @@ from lastfm_stats.config import get_settings
 from lastfm_stats.db.repositories.lastfm import LastFmRepository
 from lastfm_stats.ingest.lastfm import LastFmSyncService
 
-app = typer.Typer(help="Last.fm listening statistics")
+cli = typer.Typer(help="Last.fm listening statistics")
 
 
-@app.callback()
+@cli.callback()
 def main() -> None:
     """Last.fm listening statistics commands."""
 
 
-@app.command()
+@cli.command()
 def version() -> None:
     """Show the application version."""
     typer.echo("lastfm-stats 0.1.0")
 
 
-@app.command()
+@cli.command()
 def sync(
     overlap_seconds: int | None = typer.Option(
         None,

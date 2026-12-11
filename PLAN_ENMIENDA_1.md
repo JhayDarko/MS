@@ -62,26 +62,28 @@ Reparto de trabajo:
 ├─ PLAN.md
 ├─ PLAN_ENMIENDA_1.md
 ├─ vercel.json
+├─ app.py                       # entrypoint FastAPI convencional para Vercel
 ├─ requirements.txt            # instala el paquete y dependencias API desde pyproject
-├─ src/lastfm_stats/api/app.py # instancia FastAPI y entrypoint Vercel
+├─ src/lastfm_stats/api/app.py # instancia FastAPI
 ├─ src/lastfm_stats/           # núcleo: db, ingest, normalize, resolve, stats, cli
 ├─ alembic/
 ├─ tests/
 └─ web/                        # (futuro) dashboard, proyecto Vercel aparte
 ```
 
-`pyproject.toml` define `[tool.vercel] entrypoint = "lastfm_stats.api.app:app"`.
-La instalación del proyecto desde `requirements.txt` empaqueta `src/lastfm_stats`
-para que ese módulo sea importable en el build. El entrypoint apunta a la instancia
-FastAPI, no al `app` Typer de `lastfm_stats.cli`.
+`app.py` reexporta la instancia FastAPI de `src/lastfm_stats/api/app.py`.
+`pyproject.toml` define `[tool.vercel] entrypoint = "app:app"`, usando una
+ubicación convencional que Vercel detecta directamente. La instalación del
+proyecto desde `requirements.txt` empaqueta `src/lastfm_stats` para que el módulo
+sea importable en el build. La CLI Typer usa el nombre `cli`, no `app`.
 
-`vercel.json` configura la función en `src/lastfm_stats/api/app.py` y excluye
-pruebas, documentación y migraciones del bundle:
+`vercel.json` configura la función en `app.py` y excluye pruebas, documentación y
+migraciones del bundle:
 
 ```json
 {
   "functions": {
-    "src/lastfm_stats/api/app.py": {
+    "app.py": {
       "excludeFiles": "{tests,docs,alembic}/**"
     }
   },
@@ -138,10 +140,10 @@ Tres secretos distintos: `INGEST_TOKEN` (Pano), `APP_API_KEY` (app móvil/web) y
 **1.0 Migración** de la sección 6.
 
 **1.1 Esqueleto desplegado en Vercel (primero, para validar la nube desde el inicio).**
-`src/lastfm_stats/api/app.py` define `/api/v1/health` y es el entrypoint configurado
-como `lastfm_stats.api.app:app`; el paquete `src/` debe instalarse en el build.
-Incluye conexión al pooler, variables de entorno configuradas y un despliegue de
-preview funcionando.
+`src/lastfm_stats/api/app.py` define `/api/v1/health`; el entrypoint Vercel
+convencional `app.py` la reexporta y se configura como `app:app`. El paquete
+`src/` debe instalarse en el build. Incluye conexión al pooler, variables de
+entorno configuradas y un despliegue de preview funcionando.
 
 **1.2 Importador del export (CLI local).** Comando `lastfm-stats import-export <archivo.csv|json>`.
 - Columnas reales del CSV: `uts, utc_time, artist, artist_mbid, album, album_mbid, track, track_mbid`.

@@ -30,10 +30,10 @@ dev = [
 ]
 
 [project.scripts]
-lastfm-stats = "lastfm_stats.cli:app"
+lastfm-stats = "lastfm_stats.cli:cli"
 
 [tool.vercel]
-entrypoint = "lastfm_stats.api.app:app"
+entrypoint = "app:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lastfm_stats"]

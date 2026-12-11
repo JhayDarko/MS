@@ -9,7 +9,7 @@ def test_configured_vercel_entrypoint_resolves_to_fastapi_app() -> None:
     config = tomllib.loads((root / "pyproject.toml").read_text())
     module_name, attribute_name = config["tool"]["vercel"]["entrypoint"].split(":")
     app = getattr(import_module(module_name), attribute_name)
-    function_file = f"src/{module_name.replace('.', '/')}.py"
+    function_file = f"{module_name.replace('.', '/')}.py"
     vercel_config = json.loads((root / "vercel.json").read_text())
 
     assert app.title == "Last.fm Stats API"
