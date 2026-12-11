@@ -1,4 +1,2 @@
-fastapi>=0.115,<1
-psycopg[binary]>=3.2,<4
-pydantic-settings>=2.7,<3
-sqlalchemy>=2.0,<3
+# Install the project so its src/ package is available to the Vercel entrypoint.
+.

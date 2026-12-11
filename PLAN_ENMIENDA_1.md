@@ -62,19 +62,29 @@ Reparto de trabajo:
 ├─ PLAN.md
 ├─ PLAN_ENMIENDA_1.md
 ├─ vercel.json
-├─ requirements.txt            # lo que necesita Vercel (derivado de pyproject)
-├─ api/index.py                # exporta `app` (FastAPI)
+├─ requirements.txt            # instala el paquete y dependencias API desde pyproject
+├─ src/lastfm_stats/api/app.py # instancia FastAPI y entrypoint Vercel
 ├─ src/lastfm_stats/           # núcleo: db, ingest, normalize, resolve, stats, cli
 ├─ alembic/
 ├─ tests/
 └─ web/                        # (futuro) dashboard, proyecto Vercel aparte
 ```
 
-`vercel.json` mínimo (ajustar a la documentación vigente):
+`pyproject.toml` define `[tool.vercel] entrypoint = "lastfm_stats.api.app:app"`.
+La instalación del proyecto desde `requirements.txt` empaqueta `src/lastfm_stats`
+para que ese módulo sea importable en el build. El entrypoint apunta a la instancia
+FastAPI, no al `app` Typer de `lastfm_stats.cli`.
+
+`vercel.json` configura la función en `src/lastfm_stats/api/app.py` y excluye
+pruebas, documentación y migraciones del bundle:
 
 ```json
 {
-  "functions": { "api/**": { "excludeFiles": "{tests,docs,alembic}/**" } },
+  "functions": {
+    "src/lastfm_stats/api/app.py": {
+      "excludeFiles": "{tests,docs,alembic}/**"
+    }
+  },
   "crons": [{ "path": "/api/v1/jobs/process", "schedule": "0 6 * * *" }]
 }
 ```
@@ -128,7 +138,10 @@ Tres secretos distintos: `INGEST_TOKEN` (Pano), `APP_API_KEY` (app móvil/web) y
 **1.0 Migración** de la sección 6.
 
 **1.1 Esqueleto desplegado en Vercel (primero, para validar la nube desde el inicio).**
-`api/index.py` con `/api/v1/health`, conexión al pooler, variables de entorno configuradas y un despliegue de preview funcionando.
+`src/lastfm_stats/api/app.py` define `/api/v1/health` y es el entrypoint configurado
+como `lastfm_stats.api.app:app`; el paquete `src/` debe instalarse en el build.
+Incluye conexión al pooler, variables de entorno configuradas y un despliegue de
+preview funcionando.
 
 **1.2 Importador del export (CLI local).** Comando `lastfm-stats import-export <archivo.csv|json>`.
 - Columnas reales del CSV: `uts, utc_time, artist, artist_mbid, album, album_mbid, track, track_mbid`.

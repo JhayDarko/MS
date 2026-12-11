@@ -8,27 +8,32 @@ version = "0.1.0"
 description = "Personal Last.fm listening statistics importer and normalizer"
 requires-python = ">=3.12"
 dependencies = [
-  "alembic>=1.14,<2",
   "fastapi>=0.115,<1",
-  "httpx>=0.28,<1",
   "psycopg[binary]>=3.2,<4",
   "pydantic-settings>=2.7,<3",
   "sqlalchemy>=2.0,<3",
-  "typer>=0.15,<1",
 ]
 
 [project.optional-dependencies]
+cli = [
+  "alembic>=1.14,<2",
+  "httpx>=0.28,<1",
+  "typer>=0.15,<1",
+]
 dev = [
+  "alembic>=1.14,<2",
   "black>=24.10,<26",
+  "httpx>=0.28,<1",
   "pytest>=8.3,<9",
   "ruff==0.8.6",
+  "typer>=0.15,<1",
 ]
 
 [project.scripts]
 lastfm-stats = "lastfm_stats.cli:app"
 
 [tool.vercel]
-entrypoint = "api.index:app"
+entrypoint = "lastfm_stats.api.app:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lastfm_stats"]

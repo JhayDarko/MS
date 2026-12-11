@@ -53,7 +53,10 @@ black --check .
 
 ## Vercel (esqueleto API)
 
-La aplicación FastAPI se expone en `api/index.py`; el endpoint
+La instancia FastAPI está definida en `src/lastfm_stats/api/app.py` y es el
+entrypoint explícito configurado para Vercel; `requirements.txt` instala el
+paquete del proyecto para que el layout `src/` sea importable durante el build.
+El endpoint
 `GET /api/v1/health` verifica la conexión a PostgreSQL y devuelve HTTP 503 si la
 base no está disponible. La especificación OpenAPI está en `/openapi.json`.
 
@@ -74,6 +77,9 @@ Para validar la ruta localmente:
 python -m pip install -r requirements.txt
 vercel dev
 ```
+
+Las dependencias del comando CLI se instalan con `python -m pip install -e ".[cli]"`;
+el entorno de desarrollo completo usa `.[dev]`.
 
 La URL pooler y las variables de Vercel requieren valores de la cuenta del usuario;
 no se incluyen credenciales en el repositorio.

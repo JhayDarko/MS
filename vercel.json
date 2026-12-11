@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/index.py": {
+    "src/lastfm_stats/api/app.py": {
       "excludeFiles": "{tests,docs,alembic}/**",
       "maxDuration": 10
     }
