@@ -37,6 +37,7 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgresql+psycopg://lastfm:lastfm@localhost:5432/lastfm_stats
+      DATABASE_URL_DIRECT: postgresql+psycopg://lastfm:lastfm@localhost:5432/lastfm_stats
       TEST_DATABASE_URL: postgresql+psycopg://lastfm:lastfm@localhost:5432/lastfm_stats
     steps:
       - uses: actions/checkout@v4
@@ -49,4 +50,4 @@ jobs:
       - run: alembic upgrade head
       - run: alembic downgrade base
       - run: alembic upgrade head
-      - run: pytest tests/test_database_schema.py
+      - run: pytest tests/test_database_schema.py tests/test_lastfm_repository.py

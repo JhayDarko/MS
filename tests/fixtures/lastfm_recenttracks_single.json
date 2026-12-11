@@ -1,0 +1,26 @@
+{
+  "recenttracks": {
+    "@attr": {
+      "page": "1",
+      "totalPages": "2",
+      "total": "3"
+    },
+    "track": {
+      "name": "First Track",
+      "artist": {
+        "#text": "",
+        "name": "Artist One",
+        "mbid": ""
+      },
+      "album": {
+        "#text": "",
+        "mbid": ""
+      },
+      "mbid": "",
+      "date": {
+        "uts": "1764914400",
+        "#text": "Dec 5, 2025, 4:40 AM"
+      }
+    }
+  }
+}

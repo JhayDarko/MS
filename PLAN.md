@@ -369,3 +369,5 @@ Pegar aquí ejemplos reales de scrobbles sucios para usarlos como fixtures. Form
 - 2026-12-04 — Idioma guardado por canción; país de origen y de residencia separados en el artista.
 - 2026-12-04 — Fase 0: el proyecto se crea en la raíz actual con PostgreSQL y Alembic como base migratoria.
 - 2026-12-05 — Fase 0: CI usa PostgreSQL 16 para comprobar upgrade, downgrade y re-upgrade; la prueba de integración verifica tablas, claves únicas e índices del esquema.
+- 2026-12-05 — Fase 1: la importación inicial fija `to`; las sincronizaciones siguientes usan `from` con solapamiento de 300 segundos y dejan que las restricciones únicas descarten duplicados. El now playing no se persiste como scrobble. La migración bloquea duplicados preexistentes en `source_track` en lugar de fusionarlos silenciosamente.
+- 2026-12-10 — Enmienda 1, tareas 1.0–1.1: el runtime Vercel conecta por `DATABASE_URL` (pooler), `NullPool` y prepared statements deshabilitados; Alembic prioriza `DATABASE_URL_DIRECT`. El esqueleto no contiene credenciales ni ejecuta migraciones al arrancar.

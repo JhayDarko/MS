@@ -1,0 +1,43 @@
+{
+  "recenttracks": {
+    "@attr": {
+      "page": "1",
+      "totalPages": "1",
+      "total": "3"
+    },
+    "track": [
+      {
+        "name": "Official Song - Video (Official Video)",
+        "artist": {
+          "#text": "ExampleVEVO",
+          "mbid": ""
+        },
+        "album": {
+          "#text": "",
+          "mbid": ""
+        },
+        "mbid": "",
+        "date": {
+          "uts": "1764914400"
+        }
+      },
+      {
+        "name": "Currently Playing",
+        "artist": {
+          "#text": "Live Artist"
+        },
+        "album": "",
+        "mbid": "",
+        "@attr": {
+          "nowplaying": "true"
+        }
+      },
+      {
+        "name": "",
+        "artist": "",
+        "album": "",
+        "mbid": ""
+      }
+    ]
+  }
+}

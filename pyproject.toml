@@ -27,6 +27,9 @@ dev = [
 [project.scripts]
 lastfm-stats = "lastfm_stats.cli:app"
 
+[tool.vercel]
+entrypoint = "api.index:app"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/lastfm_stats"]
 
